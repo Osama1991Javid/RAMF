@@ -7,7 +7,7 @@ This repository contains the code of the paper submitted to IEEE Access.
 | File | Purpose |
 |---|---|
 | `RAMF.ipynb` | Complete pipeline: data preparation, frozen feature extraction, RAMF training, all baselines, robustness tests, tables and figures |
-| `redraw_tsne_600dpi.py` | Redraws the t-SNE figure at 600 dpi from the saved prediction files |
+| `RAMF_control_experiments.ipynb` | Same code as `RAMF.ipynb` with two control plans: the fixed prior weight and in domain reliability targets on EPIC-Kitchens, and RAMF without the style word "a cartoon" on HAC |
 | `requirements.txt` | Python packages used |
 
 ## Datasets
@@ -23,6 +23,8 @@ The notebook looks for the data under `/kaggle/input` first and prints the folde
 2. Add the HAC and EPIC-Kitchens folders as inputs, or let the notebook download them.
 3. Run all cells. The run trains every method with three seeds on both datasets and takes about 10 hours.
 4. Results, tables (CSV and LaTeX) and figures (PNG and PDF) are written to `ramf_runs/` in the working folder.
+
+`RAMF_control_experiments.ipynb` runs the same way. It needs about 3 to 4 hours and reuses the RAMF results of an earlier run when that output is added as an input. Its last cell prints the control tables with a one sided Wilcoxon test over the nine paired runs.
 
 A local run works too: the notebook writes to `./ramf_work` when it is not on Kaggle.
 
